@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI | Enterprise AI Automation Platform</title>
+  <meta name="description" content="Accelerate operations with the leading custom-built, enterprise-ready AI Automation Platform. Integrate with Salesforce & HubSpot CRM, support SSO, and automate at scale.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Premium Background -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Particle Canvas -->
+  <div class="canvas-container" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;">
+    <canvas id="network-canvas" style="width:100%;height:100%;"></canvas>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="36" y1="0" x2="0" y2="36">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <circle class="logo-svg-ring" cx="18" cy="18" r="15" stroke="url(#lg1)" stroke-width="2.5" fill="none" stroke-dasharray="55 25"/>
+          <circle cx="18" cy="18" r="8" stroke="url(#lg2)" stroke-width="2" fill="none"/>
+          <circle cx="18" cy="18" r="3" fill="#0ea5e9"/>
+          <circle cx="18" cy="6" r="2" fill="#2563eb"/>
+          <circle cx="18" cy="30" r="2" fill="#2563eb"/>
+          <circle cx="6" cy="18" r="2" fill="#0ea5e9"/>
+          <circle cx="30" cy="18" r="2" fill="#0ea5e9"/>
+        </svg>
+        <span>Nexus<span style="color: var(--accent);">AI</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-link" id="nav-home" href="index.html">Platform</a>
+        <a class="nav-link" id="nav-demo" href="index.html#demo-section">Live Demo</a>
+        <a class="nav-link" id="nav-solutions" href="solutions.html">Solutions</a>
+        <a class="nav-link" id="nav-pricing" href="pricing.html">Pricing</a>
+        <a class="nav-link" id="nav-resources" href="resources.html">Resources</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="resources.html" class="btn btn-secondary">SSO Docs</a>
+        <a href="resources.html" class="btn btn-primary">Request Demo</a>
+      </div>
+
+      <div class="menu-toggle" id="mobile-menu-btn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <span class="badge"><i class="fa-solid fa-sparkles"></i> Next-Gen Enterprise Automation</span>
+            <h1 class="hero-title text-gradient">Architect the Future of <span class="text-gradient-purple">Cognitive Workflows</span></h1>
+            <p class="hero-description">
+              Deploy secure, high-throughput autonomous agents tailored to your business rules. Instantly sync leads with HubSpot/Salesforce, authenticate with enterprise SSO, and automate manual work seamlessly.
+            </p>
+            <div class="hero-actions">
+              <a href="#demo-section" class="btn btn-primary">Try Interactive Builder <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="solutions.html" class="btn btn-secondary">Calculate Your ROI</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-number">99.99%</span>
+                <span class="stat-label">SLA Uptime</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">10x</span>
+                <span class="stat-label">Velocity Gain</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">$2.4M</span>
+                <span class="stat-label">Avg. Annual Saved</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="glow-glow"></div>
+            <div class="glass-card" style="width: 100%; max-width: 400px; z-index: 2;">
+              <h3 style="font-size: 1.15rem; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-bolt" style="color: var(--accent);"></i> Real-time Orchestrator
+              </h3>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(37,99,235,0.03); padding: 12px; border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.04);">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-envelope" style="color: #f59e0b;"></i>
+                    <span style="font-size: 0.85rem;">Inbound Email</span>
+                  </div>
+                  <span style="font-size: 0.75rem; color: var(--success);"><i class="fa-solid fa-circle-check"></i> Connected</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(37,99,235,0.03); padding: 12px; border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.04);">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-microchip" style="color: #2563eb;"></i>
+                    <span style="font-size: 0.85rem;">NexusAI LLM Classifier</span>
+                  </div>
+                  <span style="font-size: 0.75rem; color: var(--accent);"><i class="fa-solid fa-circle-notch fa-spin"></i> Processing</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(37,99,235,0.03); padding: 12px; border-radius: var(--radius-md); border: 1px solid rgba(0,0,0,0.04);">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-cloud" style="color: var(--accent);"></i>
+                    <span style="font-size: 0.85rem;">Salesforce Sync</span>
+                  </div>
+                  <span style="font-size: 0.75rem; color: var(--text-dark);">Standby</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section style="padding: 40px 0 60px 0;">
+      <div class="container reveal">
+        <p style="text-align: center; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dark); font-weight: 700; margin-bottom: 32px;">Trusted by teams at world-class organizations</p>
+        <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; opacity: 0.5;">
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-dark);">Google</span>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-dark);">Microsoft</span>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-dark);">Stripe</span>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-dark);">Deloitte</span>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-dark);">Shopify</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section style="padding: 60px 0 100px 0;">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><i class="fa-solid fa-cubes"></i> CORE CAPABILITIES</span>
+          <h2 class="section-title text-gradient">Everything You Need to Scale</h2>
+          <p class="section-subtitle">From intelligent routing to enterprise-grade security, NexusAI covers every layer of your automation stack.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+          <div class="glass-card reveal reveal-delay-1" style="text-align: center;">
+            <div class="metric-circle" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-brain"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">AI-Powered Agents</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Deploy custom LLM agents that classify, extract, and route data autonomously across your pipelines.</p>
+          </div>
+          <div class="glass-card reveal reveal-delay-2" style="text-align: center;">
+            <div class="metric-circle teal" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">Enterprise SSO & Security</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">SAML, OIDC, and Okta integrations with SOC 2 compliance, AES-256 encryption, and multi-tenant isolation.</p>
+          </div>
+          <div class="glass-card reveal reveal-delay-3" style="text-align: center;">
+            <div class="metric-circle" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-plug"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">CRM Sync Engine</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Bi-directional field mapping with Salesforce and HubSpot, supporting custom objects, pipelines, and webhooks.</p>
+          </div>
+          <div class="glass-card reveal reveal-delay-1" style="text-align: center;">
+            <div class="metric-circle teal" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">Real-Time Analytics</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Live dashboards with aggregated throughput, latency percentiles, and cost-savings metrics per workspace.</p>
+          </div>
+          <div class="glass-card reveal reveal-delay-2" style="text-align: center;">
+            <div class="metric-circle" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-code-branch"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">Developer APIs</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">RESTful & GraphQL endpoints with SDK support for Python, Node.js, and Go. Webhooks for every event.</p>
+          </div>
+          <div class="glass-card reveal reveal-delay-3" style="text-align: center;">
+            <div class="metric-circle teal" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-server"></i></div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 10px;">99.99% SLA Uptime</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Multi-region infrastructure with automated failover, load balancing, and zero-downtime deployments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Builder Section -->
+    <section id="demo-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge badge-teal">LIVE PRODUCT EXPERIENCE</span>
+          <h2 class="section-title text-gradient">Custom AI Agent Constructor</h2>
+          <p class="section-subtitle">Select, configure, and execute a multi-agent automation workspace directly below.</p>
+        </div>
+
+        <div class="glass-card reveal" style="padding: 40px;">
+          <div class="demo-container">
+            <div class="demo-sidebar">
+              <div class="node-selector-title">1. Workflow Presets</div>
+              
+              <div class="node-item node-trigger active-preset" onclick="loadPreset('inbound')">
+                <div class="node-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="node-details">
+                  <span class="node-name">CRM Intake Agent</span>
+                  <span class="node-desc">Analyze emails & update HubSpot</span>
+                </div>
+              </div>
+
+              <div class="node-item node-trigger" onclick="loadPreset('support')">
+                <div class="node-icon"><i class="fa-solid fa-headset"></i></div>
+                <div class="node-details">
+                  <span class="node-name">Auto-Support Route</span>
+                  <span class="node-desc">Resolve ticket & alert Slack</span>
+                </div>
+              </div>
+
+              <div class="node-item node-trigger" onclick="loadPreset('billing')">
+                <div class="node-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <div class="node-details">
+                  <span class="node-name">Invoice Anomaly Scan</span>
+                  <span class="node-desc">Verify totals & trigger approvals</span>
+                </div>
+              </div>
+
+              <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.04);">
+                <p style="font-size: 0.8rem; color: var(--text-dark); line-height: 1.4;">
+                  <i class="fa-solid fa-info-circle"></i> Click pre-defined workflows above to swap configurations, then click <strong>Run Workflow</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="demo-canvas-wrapper">
+              <div class="demo-canvas" id="builder-canvas">
+                <svg class="flow-svg" id="flow-svg-layer">
+                  <path id="connection-line-1" class="flow-line" d="M 130 190 Q 210 190 290 190" />
+                  <path id="connection-line-2" class="flow-line" d="M 470 190 Q 550 190 630 190" />
+                  <circle id="pulse-1" class="pulse-circle" r="5" cx="130" cy="190" style="display: none;" />
+                  <circle id="pulse-2" class="pulse-circle" r="5" cx="470" cy="190" style="display: none;" />
+                </svg>
+
+                <div class="canvas-flow">
+                  <div class="flow-node" id="node-1">
+                    <div class="node-icon" id="node-1-icon-container"><i class="fa-solid fa-envelope" style="color: #f59e0b;"></i></div>
+                    <span class="flow-node-title" id="node-1-title">Inbound Lead Email</span>
+                    <span class="flow-node-status" id="node-1-status">Trigger Ready</span>
+                  </div>
+                  <div class="flow-node" id="node-2">
+                    <div class="node-icon" id="node-2-icon-container"><i class="fa-solid fa-microchip" style="color: #b595ff;"></i></div>
+                    <span class="flow-node-title" id="node-2-title">Nexus Classifier AI</span>
+                    <span class="flow-node-status" id="node-2-status">Standby</span>
+                  </div>
+                  <div class="flow-node" id="node-3">
+                    <div class="node-icon" id="node-3-icon-container"><i class="fa-solid fa-cloud" style="color: var(--accent);"></i></div>
+                    <span class="flow-node-title" id="node-3-title">CRM System Sync</span>
+                    <span class="flow-node-status" id="node-3-status">Standby</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-actions">
+                <div style="font-size: 0.9rem; color: var(--text-muted);">
+                  <i class="fa-solid fa-network-wired"></i> Connection Security: <strong>AES-256 Enabled</strong>
+                </div>
+                <button class="btn btn-accent" id="run-workflow-btn"><i class="fa-solid fa-play"></i> Run Workflow</button>
+              </div>
+
+              <div class="console-output" id="workflow-console">
+                <div class="console-line system">[System Initialize] NexusAI Orchestrator Engine version 4.12.0 stable.</div>
+                <div class="console-line system">[System Initialize] Ready to run automation pipelines. Select a preset & execute.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section style="padding: 80px 0;">
+      <div class="container">
+        <div class="glass-card reveal" style="text-align: center; padding: 60px 40px; border-color: rgba(37,99,235,0.2); box-shadow: 0 15px 40px rgba(37,99,235,0.06);">
+          <h2 style="font-size: 2.2rem; margin-bottom: 16px;" class="text-gradient">Ready to Automate at Enterprise Scale?</h2>
+          <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Explore our ROI calculator, compare pricing tiers, or download our technical whitepapers to get started.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+            <a href="solutions.html" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> ROI Calculator</a>
+            <a href="pricing.html" class="btn btn-secondary"><i class="fa-solid fa-tags"></i> View Pricing</a>
+            <a href="resources.html" class="btn btn-accent"><i class="fa-solid fa-book-open"></i> Resources</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-desc">
+          <a href="index.html" class="logo">
+            <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <defs><linearGradient id="flg1" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient><linearGradient id="flg2" x1="36" y1="0" x2="0" y2="36"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+              <circle class="logo-svg-ring" cx="18" cy="18" r="15" stroke="url(#flg1)" stroke-width="2.5" fill="none" stroke-dasharray="55 25"/>
+              <circle cx="18" cy="18" r="8" stroke="url(#flg2)" stroke-width="2" fill="none"/>
+              <circle cx="18" cy="18" r="3" fill="#0ea5e9"/>
+            </svg>
+            <span>Nexus<span style="color: var(--accent);">AI</span></span>
+          </a>
+          <p class="footer-desc">Ultra-sophisticated workflows and customized integrations at global enterprise scales.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Platform</h4>
+          <a href="index.html#demo-section">Interactive Builder</a>
+          <a href="solutions.html">ROI Engine</a>
+          <a href="pricing.html">Pricing Tiers</a>
+        </div>
+        <div class="footer-nav">
+          <h4>Integrations</h4>
+          <a href="pricing.html">Salesforce CRM</a>
+          <a href="pricing.html">HubSpot CRM</a>
+          <a href="pricing.html">Okta / SAML SSO</a>
+        </div>
+        <div class="footer-nav">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Security Statement</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NexusAI Technologies, Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">SLA Agreement</a>
+          <a href="#">SOC 2 Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

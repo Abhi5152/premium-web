@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions - ROI Calculator & Live Dashboard | NexusAI</title>
+  <meta name="description" content="Calculate your exact automation ROI with our interactive slider engine, and monitor real-time platform performance through our live operations dashboard.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+  <div class="canvas-container" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;">
+    <canvas id="network-canvas" style="width:100%;height:100%;"></canvas>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient><linearGradient id="lg2" x1="36" y1="0" x2="0" y2="36"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          <circle class="logo-svg-ring" cx="18" cy="18" r="15" stroke="url(#lg1)" stroke-width="2.5" fill="none" stroke-dasharray="55 25"/>
+          <circle cx="18" cy="18" r="8" stroke="url(#lg2)" stroke-width="2" fill="none"/>
+          <circle cx="18" cy="18" r="3" fill="#0ea5e9"/>
+          <circle cx="18" cy="6" r="2" fill="#2563eb"/><circle cx="18" cy="30" r="2" fill="#2563eb"/>
+          <circle cx="6" cy="18" r="2" fill="#0ea5e9"/><circle cx="30" cy="18" r="2" fill="#0ea5e9"/>
+        </svg>
+        <span>Nexus<span style="color: var(--accent);">AI</span></span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" id="nav-home" href="index.html">Platform</a>
+        <a class="nav-link" id="nav-demo" href="index.html#demo-section">Live Demo</a>
+        <a class="nav-link" id="nav-solutions" href="solutions.html">Solutions</a>
+        <a class="nav-link" id="nav-pricing" href="pricing.html">Pricing</a>
+        <a class="nav-link" id="nav-resources" href="resources.html">Resources</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="pricing.html" class="btn btn-secondary">View Plans</a>
+        <a href="resources.html" class="btn btn-primary">Request Demo</a>
+      </div>
+      <div class="menu-toggle" id="mobile-menu-btn"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page Hero -->
+    <section class="hero-section" style="min-height: auto; padding-top: 160px; padding-bottom: 40px;">
+      <div class="container" style="text-align: center;">
+        <span class="badge reveal"><i class="fa-solid fa-calculator"></i> DECISION ANALYSIS & DASHBOARDS</span>
+        <h1 class="section-title text-gradient reveal" style="font-size: 3.2rem;">Calculate Your Financial ROI</h1>
+        <p class="section-subtitle reveal" style="max-width: 640px; margin: 0 auto;">Adjust the workspace parameters below to discover estimated hours saved, efficiency multipliers, and direct cost savings from deploying NexusAI.</p>
+      </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section style="padding: 40px 0 100px 0;">
+      <div class="container">
+        <div class="roi-grid">
+          <!-- Inputs -->
+          <div class="glass-card reveal">
+            <h3 style="font-size: 1.45rem; margin-bottom: 24px;"><i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Operational Parameters</h3>
+            <div class="calculator-inputs">
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Manual processes / week</span>
+                  <span class="calc-value" id="val-processes">15</span>
+                </div>
+                <input type="range" id="input-processes" min="5" max="100" value="15" step="1">
+              </div>
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Avg. hourly wage ($)</span>
+                  <span class="calc-value" id="val-wage">$45</span>
+                </div>
+                <input type="range" id="input-wage" min="20" max="150" value="45" step="5">
+              </div>
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Average hours per process</span>
+                  <span class="calc-value" id="val-hours">4.0h</span>
+                </div>
+                <input type="range" id="input-hours" min="1" max="24" value="4" step="1">
+              </div>
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label">Monthly Volume (operations)</span>
+                  <span class="calc-value" id="val-operations">1,200</span>
+                </div>
+                <input type="range" id="input-operations" min="100" max="10000" value="1200" step="100">
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div class="calculator-outputs">
+            <div class="glass-card roi-card-accent reveal reveal-delay-1">
+              <h3 style="font-size: 1.25rem; margin-bottom: 20px;"><i class="fa-solid fa-chart-line" style="color: var(--accent);"></i> Calculated Annual Projections</h3>
+              <div class="roi-stats-grid">
+                <div class="roi-stat-box">
+                  <div class="roi-stat-num highlight" id="stat-hours-saved">3,120h</div>
+                  <div class="roi-stat-label">Hours Reclaimed / Year</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="roi-stat-num highlight" id="stat-savings">$140,400</div>
+                  <div class="roi-stat-label">Direct Cost Savings</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="roi-stat-num" id="stat-multiplier">8.4x</div>
+                  <div class="roi-stat-label">Efficiency Multiplier</div>
+                </div>
+                <div class="roi-stat-box">
+                  <div class="roi-stat-num" id="stat-payback">1.8 months</div>
+                  <div class="roi-stat-label">Payback Period</div>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card reveal reveal-delay-2" style="padding: 24px;">
+              <h4 style="font-size: 0.95rem; margin-bottom: 12px; font-weight: 600; color: var(--text-muted);">Dynamic Savings Curve</h4>
+              <div class="roi-chart-wrapper">
+                <canvas id="roi-bar-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Dashboard -->
+        <div style="margin-top: 80px;">
+          <div class="section-header reveal" style="margin-bottom: 40px;">
+            <h3 style="font-size: 1.85rem;" class="text-gradient">Real-Time Operations Dashboard</h3>
+            <p class="section-subtitle" style="font-size: 0.95rem;">Simulated live execution metrics aggregated across connected workspaces.</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card chart-card reveal">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h4 style="font-size: 1rem;"><i class="fa-solid fa-wave-square" style="color: var(--accent);"></i> Live Platform Optimization (Ops/Sec)</h4>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--success);">
+                  <i class="fa-solid fa-circle-notch fa-spin"></i> Live Feeding
+                </div>
+              </div>
+              <div style="height: 280px; width: 100%;">
+                <canvas id="live-ops-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="metrics-sidebar">
+              <div class="sidebar-metric-card reveal reveal-delay-1">
+                <div class="metric-circle"><i class="fa-solid fa-bolt"></i></div>
+                <div class="metric-info">
+                  <span class="metric-val" id="agg-ops-processed">1,842,910</span>
+                  <span class="metric-lbl">Total Executions Today</span>
+                </div>
+              </div>
+              <div class="sidebar-metric-card reveal reveal-delay-2">
+                <div class="metric-circle teal"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="metric-info">
+                  <span class="metric-val">99.998%</span>
+                  <span class="metric-lbl">API Success Rate</span>
+                </div>
+              </div>
+              <div class="sidebar-metric-card reveal reveal-delay-3">
+                <div class="metric-circle"><i class="fa-solid fa-server"></i></div>
+                <div class="metric-info">
+                  <span class="metric-val">42 ms</span>
+                  <span class="metric-lbl">Avg Response Latency</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-desc">
+          <a href="index.html" class="logo">
+            <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="flg1" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient><linearGradient id="flg2" x1="36" y1="0" x2="0" y2="36"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><circle class="logo-svg-ring" cx="18" cy="18" r="15" stroke="url(#flg1)" stroke-width="2.5" fill="none" stroke-dasharray="55 25"/><circle cx="18" cy="18" r="8" stroke="url(#flg2)" stroke-width="2" fill="none"/><circle cx="18" cy="18" r="3" fill="#0ea5e9"/></svg>
+            <span>Nexus<span style="color: var(--accent);">AI</span></span>
+          </a>
+          <p class="footer-desc">Ultra-sophisticated workflows and customized integrations at global enterprise scales.</p>
+        </div>
+        <div class="footer-nav"><h4>Platform</h4><a href="index.html#demo-section">Interactive Builder</a><a href="solutions.html">ROI Engine</a><a href="pricing.html">Pricing Tiers</a></div>
+        <div class="footer-nav"><h4>Integrations</h4><a href="pricing.html">Salesforce CRM</a><a href="pricing.html">HubSpot CRM</a><a href="pricing.html">Okta / SAML SSO</a></div>
+        <div class="footer-nav"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Security Statement</a><a href="#">Terms of Use</a></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NexusAI Technologies, Inc. All rights reserved.</p>
+        <div class="footer-legal"><a href="#">SLA Agreement</a><a href="#">SOC 2 Compliance</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="charts.js"></script>
+</body>
+</html>
